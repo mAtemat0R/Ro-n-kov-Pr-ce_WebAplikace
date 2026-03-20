@@ -1,0 +1,7 @@
+const baseRates={"stehovani":350,"zahrada":250,"servis-vozidel":420,"instalater":360,"malovani":300,"hodinovy-manzel":280}
+const calcBtn=document.getElementById("calcBtn")
+const calcClear=document.getElementById("calcClear")
+const calcResult=document.getElementById("calcResult")
+calcBtn.addEventListener("click",()=>{const svc=document.getElementById("calcService").value;const hours=parseFloat(document.getElementById("calcHours").value)||0;const rate=baseRates[svc]||300;const price=Math.max(0,Math.round(hours*rate));calcResult.textContent=price?`Orientační cena: ${price} Kč`:`Zadejte počet hodin`})
+calcClear.addEventListener("click",()=>{document.getElementById("calcHours").value="";document.getElementById("calcService").selectedIndex=0;calcResult.textContent=""})
+(function(){if(!localStorage.getItem("galleryItems")){localStorage.setItem("galleryItems",JSON.stringify([]))}if(!localStorage.getItem("services")){const initial=[{"id":"stehovani","title":"Stěhování / vyklízení","desc":"Pomůžeme s přestěhováním a vyklizením."},{"id":"zahrada","title":"Práce na zahradě","desc":"Údržba trávníků a záhonů."},{"id":"servis-vozidel","title":"Jednoduchý servis vozidel","desc":"Základní servis a kontrola vozidel."},{"id":"instalater","title":"Jednoduché instalatérské práce","desc":"Rychlé opravy a montáže vodoinstalací."},{"id":"malovani","title":"Malování","desc":"Interiérové nátěry a opravy povrchů."},{"id":"hodinovy-manzel","title":"Hodinový manžel","desc":"Drobné opravy a montáže na zavolání."}];localStorage.setItem("services",JSON.stringify(initial))}})()
